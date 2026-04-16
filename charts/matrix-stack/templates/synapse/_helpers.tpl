@@ -175,6 +175,36 @@ env:
 - name: APPLICATION_NAME
   value: >-
     {{ printf "{{ hostname }}" }}
+{{- with .postgres }}
+{{- if and (not (kindIs "string" .host)) .host.secret }}
+- name: SYNAPSE_POSTGRES_HOST
+  valueFrom:
+    secretKeyRef:
+      name: {{ tpl .host.secret $root }}
+      key: {{ .host.secretKey }}
+{{- end }}
+{{- if and (not (kindIs "string" .user)) .user.secret }}
+- name: SYNAPSE_POSTGRES_USER
+  valueFrom:
+    secretKeyRef:
+      name: {{ tpl .user.secret $root }}
+      key: {{ .user.secretKey }}
+{{- end }}
+{{- if and (not (kindIs "string" .database)) .database.secret }}
+- name: SYNAPSE_POSTGRES_DATABASE
+  valueFrom:
+    secretKeyRef:
+      name: {{ tpl .database.secret $root }}
+      key: {{ .database.secretKey }}
+{{- end }}
+{{- if and (kindIs "map" .port) .port.secret }}
+- name: SYNAPSE_POSTGRES_PORT
+  valueFrom:
+    secretKeyRef:
+      name: {{ tpl .port.secret $root }}
+      key: {{ .port.secretKey }}
+{{- end }}
+{{- end }}
 {{- if $root.Values.synapse.redis }}
 {{- if $root.Values.synapse.redis.password }}
 - name: SYNAPSE_REDIS_PASSWORD

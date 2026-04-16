@@ -7,18 +7,19 @@
   ],
   "properties": {
     "host": {
-      "type": "string"
+      "anyOf": [{"type": "string"}, {"$ref": "file://common/credential.json"}]
     },
     "port": {
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 65535
+      "anyOf": [
+        {"type": "integer", "minimum": 0, "maximum": 65535},
+        {"$ref": "file://common/credential.json"}
+      ]
     },
     "user": {
-      "type": "string"
+      "anyOf": [{"type": "string"}, {"$ref": "file://common/credential.json"}]
     },
     "database": {
-      "type": "string"
+      "anyOf": [{"type": "string"}, {"$ref": "file://common/credential.json"}]
     },
     "sslMode": {
       "type": "string",

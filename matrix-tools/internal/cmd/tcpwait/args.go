@@ -19,7 +19,7 @@ func ParseArgs(args []string) (*TcpWaitOptions, error) {
 	var options TcpWaitOptions
 
 	tcpWaitSet := flag.NewFlagSet(FlagSetName, flag.ExitOnError)
-	address := tcpWaitSet.String("address", "", "Address to listen on for TCP connections")
+	address := tcpWaitSet.String("address", "", "Address (host:port) to wait on for TCP connections")
 
 	err := tcpWaitSet.Parse(args)
 	if err != nil {

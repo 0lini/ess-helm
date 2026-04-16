@@ -118,6 +118,36 @@ env:
           )
         )
     }}
+{{- with .postgres }}
+{{- if and (not (kindIs "string" .host)) .host.secret }}
+- name: POSTGRES_HOST
+  valueFrom:
+    secretKeyRef:
+      name: {{ tpl .host.secret $root }}
+      key: {{ .host.secretKey }}
+{{- end }}
+{{- if and (not (kindIs "string" .user)) .user.secret }}
+- name: POSTGRES_USER
+  valueFrom:
+    secretKeyRef:
+      name: {{ tpl .user.secret $root }}
+      key: {{ .user.secretKey }}
+{{- end }}
+{{- if and (not (kindIs "string" .database)) .database.secret }}
+- name: POSTGRES_DATABASE
+  valueFrom:
+    secretKeyRef:
+      name: {{ tpl .database.secret $root }}
+      key: {{ .database.secretKey }}
+{{- end }}
+{{- if and (kindIs "map" .port) .port.secret }}
+- name: POSTGRES_PORT
+  valueFrom:
+    secretKeyRef:
+      name: {{ tpl .port.secret $root }}
+      key: {{ .port.secretKey }}
+{{- end }}
+{{- end }}
 {{- end }}
 {{- end }}
 
